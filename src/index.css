@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,7 +9,13 @@ html {
 html, body, #root {
   height: 100%;
   margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark, html.dark body, html.dark #root {
   background: #000;
   color: #fff;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }

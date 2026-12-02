@@ -11,7 +11,7 @@ function ProjectCard({
   const hasWriteup = Boolean(project.writeup && project.writeup.length > 0);
 
   return (
-    <article className="rounded-xl border border-white/10 bg-black/40 backdrop-blur overflow-hidden flex flex-col">
+    <article className="rounded-xl border border-neutral-200 dark:border-white/10 bg-white/85 dark:bg-black/40 backdrop-blur overflow-hidden shadow-sm dark:shadow-none flex flex-col">
       <img
         src={project.image}
         alt={project.title}
@@ -23,19 +23,19 @@ function ProjectCard({
             <span
               className={`px-3 py-1 rounded-full border ${
                 project.status === "Completed"
-                  ? "border-emerald-500/50 text-emerald-400"
-                  : "border-blue-500/50 text-blue-400"
+                  ? "border-emerald-600/40 dark:border-emerald-500/50 text-emerald-700 dark:text-emerald-400"
+                  : "border-blue-600/40 dark:border-blue-500/50 text-blue-700 dark:text-blue-400"
               }`}
             >
               {project.status}
             </span>
             {project.featured && (
-              <span className="px-3 py-1 rounded-full border border-emerald-500/50 text-emerald-400">
+              <span className="px-3 py-1 rounded-full border border-emerald-600/40 dark:border-emerald-500/50 text-emerald-700 dark:text-emerald-400">
                 Featured
               </span>
             )}
             {hasWriteup && (
-              <span className="px-2.5 py-1 rounded-full border border-white/15 text-neutral-300">
+              <span className="px-2.5 py-1 rounded-full border border-neutral-300 dark:border-white/15 text-neutral-700 dark:text-neutral-300">
                 Write-up
               </span>
             )}
@@ -44,7 +44,7 @@ function ProjectCard({
         </div>
 
         <h3 className="text-lg font-bold mb-3">{project.title}</h3>
-        <p className="text-sm text-neutral-400 leading-relaxed mb-4 flex-1">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4 flex-1">
           {project.description}
         </p>
 
@@ -52,7 +52,7 @@ function ProjectCard({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-1 text-xs rounded border border-white/10 text-neutral-400"
+              className="px-2 py-1 text-xs rounded border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400"
             >
               {tag}
             </span>
@@ -62,7 +62,7 @@ function ProjectCard({
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="w-full py-2.5 rounded-lg bg-emerald-500 text-black text-sm font-semibold hover:bg-emerald-400 transition cursor-pointer"
+          className="w-full py-2.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 text-white dark:text-black text-sm font-semibold hover:bg-emerald-500 dark:hover:bg-emerald-400 transition cursor-pointer"
         >
           {hasWriteup ? "Read Write-up" : "Project Overview"}
         </button>
@@ -74,7 +74,7 @@ function ProjectCard({
                 href={project.codeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2 rounded-lg border border-white/10 text-center text-sm text-neutral-300 hover:border-white/30 transition"
+                className="flex-1 py-2 rounded-lg border border-neutral-300 dark:border-white/10 text-center text-sm text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-white/30 transition"
               >
                 Code
               </a>
@@ -84,7 +84,7 @@ function ProjectCard({
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2 rounded-lg border border-white/10 text-center text-sm text-neutral-300 hover:border-white/30 transition"
+                className="flex-1 py-2 rounded-lg border border-neutral-300 dark:border-white/10 text-center text-sm text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-white/30 transition"
               >
                 {project.demoLabel ?? "Demo"}
               </a>
@@ -126,39 +126,48 @@ function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 dark:bg-black/80 backdrop-blur-sm p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
     >
       <div
-        className={`w-full ${hasWriteup ? "max-w-3xl" : "max-w-2xl"} max-h-[85vh] overflow-y-auto rounded-2xl border border-white/15 bg-neutral-950 p-6 md:p-8`}
+        className={`w-full ${hasWriteup ? "max-w-3xl" : "max-w-2xl"} max-h-[85vh] overflow-y-auto rounded-2xl border border-neutral-200 dark:border-white/15 bg-white dark:bg-neutral-950 p-6 md:p-8 shadow-xl`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs mb-2">
-              <span className="text-emerald-400">{project.category}</span>
-              <span className="text-neutral-600">·</span>
-              <span className="text-neutral-400">{project.date}</span>
-              <span className="text-neutral-600">·</span>
-              <span className="text-emerald-400">{project.status}</span>
+              <span className="text-emerald-600 dark:text-emerald-400">
+                {project.category}
+              </span>
+              <span className="text-neutral-400 dark:text-neutral-600">·</span>
+              <span className="text-neutral-600 dark:text-neutral-400">
+                {project.date}
+              </span>
+              <span className="text-neutral-400 dark:text-neutral-600">·</span>
+              <span className="text-emerald-600 dark:text-emerald-400">
+                {project.status}
+              </span>
             </div>
-            <h3 id="project-modal-title" className="text-2xl font-bold text-white">
+            <h3
+              id="project-modal-title"
+              className="text-2xl font-bold text-neutral-900 dark:text-white"
+            >
               {project.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1 rounded-lg border border-white/10 text-xs text-neutral-400 hover:text-white hover:border-white/30 transition cursor-pointer"
+            className="px-3 py-1 rounded-lg border border-neutral-200 dark:border-white/10 text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-400 dark:hover:border-white/30 transition cursor-pointer"
           >
             close
           </button>
         </div>
 
-        <p className="text-sm text-neutral-300 leading-relaxed mb-6">
+        <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-6">
           {project.description}
         </p>
 
@@ -179,23 +188,23 @@ function ProjectModal({
                 return (
                   <div
                     key={step.title}
-                    className="rounded-xl border border-white/10 bg-black/50 p-4 md:p-5"
+                    className="rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-black/50 p-4 md:p-5"
                   >
                     <div className="flex items-baseline gap-2.5 mb-2">
-                      <span className="text-xs font-bold text-emerald-400">
+                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                         0{index + 1}
                       </span>
-                      <h5 className="text-base font-bold text-white">
+                      <h5 className="text-base font-bold text-neutral-900 dark:text-white">
                         {step.title}
                       </h5>
                     </div>
 
-                    <p className="text-sm text-neutral-300 leading-relaxed mb-3">
+                    <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-3">
                       {step.summary}
                     </p>
 
                     {step.command && (
-                      <pre className="mb-3 overflow-x-auto rounded-lg border border-white/10 bg-black px-3 py-2 text-xs text-emerald-400">
+                      <pre className="mb-3 overflow-x-auto rounded-lg border border-neutral-800 dark:border-white/10 bg-neutral-900 dark:bg-black px-3 py-2 text-xs text-emerald-400">
                         <code>{step.command}</code>
                       </pre>
                     )}
@@ -218,18 +227,18 @@ function ProjectModal({
                                   caption: img.caption,
                                 })
                               }
-                              className="group block w-full overflow-hidden rounded-lg border border-white/10 hover:border-emerald-400/50 transition cursor-zoom-in"
+                              className="group block w-full overflow-hidden rounded-lg border border-neutral-200 dark:border-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/50 transition cursor-zoom-in"
                             >
                               <img
                                 src={img.src}
                                 alt={img.caption ?? step.title}
-                                className={`w-full object-contain bg-black ${
+                                className={`w-full object-contain bg-neutral-900 dark:bg-black ${
                                   stepImages.length > 1 ? "h-44" : "max-h-72"
                                 }`}
                               />
                             </button>
                             {img.caption && (
-                              <figcaption className="mt-2 text-xs text-neutral-400">
+                              <figcaption className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                                 {img.caption} (click to enlarge)
                               </figcaption>
                             )}
@@ -251,9 +260,11 @@ function ProjectModal({
               {project.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 text-sm text-neutral-300 leading-relaxed"
+                  className="flex gap-3 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed"
                 >
-                  <span className="text-emerald-400 shrink-0">&gt;</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 shrink-0">
+                    &gt;
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -268,7 +279,7 @@ function ProjectModal({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 text-xs rounded border border-white/10 text-neutral-300"
+              className="px-2.5 py-1 text-xs rounded border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-300"
             >
               {tag}
             </span>
@@ -276,13 +287,13 @@ function ProjectModal({
         </div>
 
         {(project.codeUrl || project.demoUrl) && (
-          <div className="flex gap-3 pt-4 border-t border-white/10">
+          <div className="flex gap-3 pt-4 border-t border-neutral-200 dark:border-white/10">
             {project.codeUrl && (
               <a
                 href={project.codeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-lg bg-emerald-500 text-black text-sm font-semibold hover:bg-emerald-400 transition"
+                className="px-4 py-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 text-white dark:text-black text-sm font-semibold hover:bg-emerald-500 dark:hover:bg-emerald-400 transition"
               >
                 View Code
               </a>
@@ -292,7 +303,7 @@ function ProjectModal({
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-lg border border-white/15 text-sm text-neutral-200 hover:border-white/30 transition"
+                className="px-4 py-2 rounded-lg border border-neutral-300 dark:border-white/15 text-sm text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-white/30 transition"
               >
                 {project.demoLabel ?? "Live Demo"}
               </a>
@@ -339,7 +350,7 @@ export default function Projects() {
     <section id="projects" className="px-6 py-24">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">projects</h2>
-        <p className="text-neutral-400 mb-10 max-w-2xl">
+        <p className="text-neutral-600 dark:text-neutral-400 mb-10 max-w-2xl">
           Selected cybersecurity capstones, systems administration labs, and
           applied AI projects.
         </p>
@@ -352,8 +363,8 @@ export default function Projects() {
               onClick={() => setActive(c)}
               className={`px-4 py-2 rounded-lg border text-sm transition-colors cursor-pointer ${
                 active === c
-                  ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
-                  : "border-white/10 text-neutral-400 hover:border-white/30"
+                  ? "bg-emerald-500/15 dark:bg-emerald-500/20 border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-400"
+                  : "border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400 dark:hover:border-white/30"
               }`}
             >
               {c}

@@ -78,7 +78,7 @@ export default function Certifications() {
     <section id="certifications" className="px-6 py-24">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">certifications</h2>
-        <p className="text-neutral-400 mb-12 max-w-2xl">
+        <p className="text-neutral-600 dark:text-neutral-400 mb-12 max-w-2xl">
           Cybersecurity and networking credentials — each verifiable at its
           source.
         </p>
@@ -90,23 +90,25 @@ export default function Certifications() {
           {certifications.map((c) => (
             <div
               key={c.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col items-center text-center -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-200"
+              className="rounded-2xl border border-neutral-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.02] backdrop-blur p-6 shadow-sm dark:shadow-none flex flex-col items-center text-center -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-200"
             >
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${c.iconBg}`}
+                className={`w-12 h-12 rounded-xl border border-neutral-200 dark:border-transparent flex items-center justify-center mb-4 ${c.iconBg}`}
               >
                 <img src={c.icon} alt={c.issuer} className="w-7 h-7" />
               </div>
               <h4 className="text-sm font-bold mb-2 leading-snug">{c.title}</h4>
-              <p className="text-xs text-neutral-500 uppercase tracking-wider mb-1">
+              <p className="text-xs text-neutral-600 dark:text-neutral-500 uppercase tracking-wider mb-1">
                 {c.issuer}
               </p>
-              <p className="text-xs text-emerald-400/80 mb-5">{c.date}</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400/80 mb-5">
+                {c.date}
+              </p>
               <a
                 href={c.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto text-xs text-neutral-400 hover:text-emerald-400 transition"
+                className="mt-auto text-xs text-neutral-600 dark:text-neutral-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
               >
                 {"< verify >"}
               </a>
